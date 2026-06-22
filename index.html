@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Feliz Cumpleaños Josesito!</title>
+    <style>
+        /* Estilos Generales - Paleta Violeta y Oro */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #160626, #320d4e, #0a0214);
+            color: #f3ebfa;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+
+        header {
+            text-align: center;
+            padding: 50px 20px 30px 20px;
+            animation: dropIn 1.5s ease-out;
+        }
+
+        h1 {
+            font-size: 3.2rem;
+            color: #ffd700; /* Oro */
+            text-shadow: 0px 0px 20px rgba(255, 215, 0, 0.7);
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+        }
+
+        p.subtitle {
+            font-size: 1.2rem;
+            color: #dcbbf6;
+            font-style: italic;
+            margin-top: 5px;
+        }
+
+        .container {
+            max-width: 1000px;
+            width: 90%;
+            margin-bottom: 50px;
+        }
+
+        /* CONTADOR REGRESIVO A LAS 12 */
+        .countdown-box {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 215, 0, 0.4);
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            backdrop-filter: blur(12px);
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .countdown-title {
+            color: #dcbbf6;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 0;
+        }
+
+        .timer {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #fff;
+            text-shadow: 0 0 10px rgba(255,255,255,0.3);
+        }
+
+        .celebrate-msg {
+            font-size: 2.3rem;
+            color: #ffd700;
+            animation: pulse 1.5s infinite;
+            display: none;
+            font-weight: bold;
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+            line-height: 1.4;
+        }
+
+        /* GALERÍA EN MOSAICO DINÁMICO (15 Elementos en Total) */
+        .section-title {
+            color: #ffd700;
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            grid-auto-rows: 260px;
+            gap: 15px;
+            margin-bottom: 45px;
+        }
+
+        /* Algunos elementos ocupan más espacio para romper la monotonía */
+        .gallery-item {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.4s ease;
+            background: #0b0314;
+            border: 1px solid rgba(216, 180, 248, 0.15);
+        }
+
+        /* Efecto dinámico destacado en fotos anchas/altas de forma aleatoria */
+        .gallery-item.wide {
+            grid-column: span 2;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.03) translateY(-3px);
+            border-color: #ffd700;
+            z-index: 5;
+            box-shadow: 0 10px 25px rgba(255, 215, 0, 0.2);
+        }
+
+        .gallery-item img, .gallery-item video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        
+        /* CARTAS DESPLEGABLES CON EFECTO DE APERTURA SUAVE */
+        .dropdown-card {
+            background: rgba(50, 13, 78, 0.35);
+            border-left: 4px solid #ffd700;
+            border-radius: 4px 15px 15px 4px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+            transition: background 0.3s ease;
+        }
+
+        .dropdown-card:hover {
+            background: rgba(50, 13, 78, 0.5);
+        }
+
+        .dropdown-btn {
+            width: 100%;
+            background: none;
+            border: none;
+            color: #ffd700;
+            text-align: left;
+            padding: 22px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            outline: none;
+        }
+
+        .dropdown-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s cubic-bezier(0, 1, 0, 1), padding 0.5s ease;
+            padding: 0 22px;
+            color: #f5f0fa;
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        .dropdown-card.active .dropdown-content {
+            max-height: 2000px;
+            padding: 0 22px 22px 22px;
+        }
+
+        .dropdown-btn::after {
+            content: '✨';
+            font-size: 1.1rem;
+            transition: transform 0.3s ease;
+        }
+
+        .dropdown-card.active .dropdown-btn::after {
+            transform: rotate(180deg);
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            color: #7b6295;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        /* Animaciones */
+        @keyframes dropIn {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); text-shadow: 0 0 25px rgba(255, 215, 0, 0.8); }
+            100% { transform: scale(1); }
+        }
+
+        /* Ajuste responsivo para celulares */
+        @media (max-width: 600px) {
+            .gallery-item.wide { grid-column: span 1; }
+            h1 { font-size: 2.3rem; }
+            .timer { font-size: 1.8rem; }
+            .celebrate-msg { font-size: 1.6rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>¡Feliz Cumpleaños, Josesito! 🎉</h1>
+        <p class="subtitle">¡Bienvenidos los 20! Una página dedicada enteramente a celebrar tu vida</p>
+    </header>
+
+    <div class="container">
+
+        <!-- CUENTA REGRESIVA DINÁMICA DE MEDIANOCHE -->
+        <div class="countdown-box">
+            <p class="countdown-title" id="box-label">Tiempo para tu gran momento</p>
+            <div id="countdown-timer" class="timer">00h 00m 00s</div>
+            <div id="celebrate-text" class="celebrate-msg">✨ ¡OFICIALMENTE TIENES 20 AÑOS! 🎉<br>QUE DIOS TE BENDIGA HOY Y SIEMPRE, MI AMOR ✨</div>
+        </div>
+
+        <!-- REJILLA CON LAS 11 FOTOS Y 4 VIDEOS -->
+        <h2 class="section-title">📸 Tus mejores momentos en fotos y videos</h2>
+        <div class="gallery">
+            
+            <!-- Elemento 1 (Foto 1) -->
+            <div class="gallery-item">
+                <img src="foto1.jpeg" alt="Foto 1">
+            </div>
+
+            <!-- Elemento 2 (Video 1 - Destacado Ancho) -->
+            <div class="gallery-item wide">
+                <video src="video1.mp4" controls poster="miniatura1.jpg"></video>
+            </div>
+
+            <!-- Elemento 3 (Foto 2) -->
+            <div class="gallery-item">
+                <img src="foto2.jpeg" alt="Foto 2">
+            </div>
+
+            <!-- Elemento 4 (Foto 3) -->
+            <div class="gallery-item">
+                <img src="foto3.jpeg" alt="Foto 3">
+            </div>
+
+            <!-- Elemento 5 (Foto 4) -->
+            <div class="gallery-item">
+                <img src="foto4.jpeg" alt="Foto 4">
+            </div>
+
+            <!-- Elemento 6 (Video 2) -->
+            <div class="gallery-item">
+                <video src="video2.mp4" controls poster="miniatura2.jpg"></video>
+            </div>
+
+            <!-- Elemento 7 (Foto 5 - Destacada Ancha) -->
+            <div class="gallery-item wide">
+                <img src="foto5.jpeg" alt="Foto 5">
+            </div>
+
+            <!-- Elemento 8 (Foto 6) -->
+            <div class="gallery-item">
+                <img src="foto6.jpeg" alt="Foto 6">
+            </div>
+
+            <!-- Elemento 9 (Foto 7) -->
+            <div class="gallery-item">
+                <img src="foto7.jpeg" alt="Foto 7">
+            </div>
+
+            <!-- Elemento 10 (Video 3) -->
+            <div class="gallery-item">
+                <video src="video3.mp4" controls poster="miniatura3.jpg"></video>
+            </div>
+
+            <!-- Elemento 11 (Foto 8) -->
+            <div class="gallery-item">
+                <img src="foto8.jpeg" alt="Foto 8">
+            </div>
+
+            <!-- Elemento 12 (Foto 9) -->
+            <div class="gallery-item">
+                <img src="foto9.jpeg" alt="Foto 9">
+            </div>
+
+            <!-- Elemento 13 (Video 4 - Destacado Ancho) -->
+            <div class="gallery-item wide">
+                <video src="video4.mp4" controls poster="miniatura4.jpg"></video>
+            </div>
+
+            <!-- Elemento 14 (Foto 10) -->
+            <div class="gallery-item">
+                <img src="foto10.jpeg" alt="Foto 10">
+            </div>
+
+            <!-- Elemento 15 (Foto 11) -->
+            <div class="gallery-item">
+                <img src="foto11.jpeg" alt="Foto 11">
+            </div>
+
+        </div>
+
+        <!-- CARTAS LARGAS DESPLEGABLES -->
+        <h2 class="section-title">✍️ Mis mensajes para ti (Toca para leer)</h2>
+
+        <div class="dropdown-card">
+            <button class="dropdown-btn">👑 Al gran hombre que eres</button>
+            <div class="dropdown-content">
+                <p><strong>¡Feliz cumpleaños, mi amor!</strong>Hoy por fin cumples tus 20 años y no te imaginas lo orgullosa que me siento de ver el gran hombre que eres. Tenías que empezar esta nueva década con una sorpresa especial porque te mereces el mundo entero. Admiro muchísimo tu determinación, ese gran corazón que tienes, tu nobleza y la madurez con la que haces las cosas. Tienes una luz única que me enamora cada día más y que llena mi vida de una felicidad inexplicable.
+
+Eres el novio más maravilloso, atento y protector de todos; ese compañero incondicional que siempre sabe cómo hacerme sonreír, que me apoya en cada locura y que hace que cada día a tu lado sea hermoso. Me encanta ver cómo enfrentas cada reto sin rendirte y la forma tan bonita en la que tratas a los demás.
+
+Le pido muchísimo a Dios que te bendiga, te cuide y te guíe en cada paso que des. Que Él te dé las fuerzas y te abra todas las puertas para que logres absolutamente todo lo que te propongas, en la universidad y en cada meta que tienes para tu futuro. Tienes un potencial enorme y sé que vas a llegar lejísimos porque te sobra talento y dedicación. Yo quiero estar ahí a tu lado para celebrar cada una de tus victorias y apoyarte en los días difíciles. Gracias por dejarme ser parte de tu historia. ¡Te amo con toda mi alma, mi rey! ¡Felices 20! </p>
+                
+            </div>
+        </div>
+
+        <div class="dropdown-card">
+            <button class="dropdown-btn">🌟 Gracias</button>
+            <div class="dropdown-content">
+                <p>No me alcanzaría una sola página para darte las gracias por absolutamente todo lo que haces por mí, pero quiero aprovechar este día para decírtelo. Gracias por ser mi lugar seguro, por escucharme siempre, por tus abrazos que me reinician la vida y por apoyarme en cada meta y en cada locura. Gracias por tu paciencia infinita, por cuidarme tanto y por ser ese novio increíble que nunca me deja sola. Contar con alguien como tú en mi vida es el regalo más bonito de todos. Me has enseñado lo que es un amor bonito, maduro y sincero, y le agradezco a la vida cada segundo que compartimos juntos. Gracias por ser mi cómplice, mi mejor amigo y el amor de mi vida. Estar a tu lado es una bendición y nunca me voy a cansar de agradecerte por ser exactamente como eres conmigo. ¡Te amo con todo mi corazón!</p>
+               
+            </div>
+        </div>
+
+        <div class="dropdown-card">
+            <button class="dropdown-btn">🎁 Una pequeña sorpresa extra</button>
+            <div class="dropdown-content">
+                <p>sorpresa......</p>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        Diseñado con amor para Josesito en su día especial 💜 | 2026
+    </footer>
+
+    <script>
+        // 1. Desplegables de las cartas
+        const cards = document.querySelectorAll('.dropdown-card');
+        cards.forEach(card => {
+            const btn = card.querySelector('.dropdown-btn');
+            btn.addEventListener('click', () => {
+                card.classList.toggle('active');
+            });
+        });
+
+        // 2. Cuenta regresiva exacta a la medianoche del 22 de Junio
+        function actualizarRegresiva() {
+            const ahora = new Date();
+            // Medianoche del inicio del 22 de junio (Mes 5 en JavaScript = Junio)
+            const medianoche = new Date(2026, 5, 22, 0, 0, 0);
+
+            const diferencia = medianoche - ahora;
+
+            if (diferencia <= 0) {
+                document.getElementById('countdown-timer').style.display = 'none';
+                document.getElementById('box-label').innerHTML = "🎉 ¡FELIZ CUMPLEAÑOS! 🎉";
+                document.getElementById('celebrate-text').style.display = 'block';
+                clearInterval(intervalo);
+            } else {
+                const horas = Math.floor((diferencia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutos = Math.floor((diferencia % (1000 * 60 * 60)) / (1000 * 60));
+                const segundos = Math.floor((diferencia % (1000 * 60)) / 1000);
+
+                const hDisplay = horas < 10 ? '0' + horas : horas;
+                const mDisplay = minutos < 10 ? '0' + minutos : minutos;
+                const sDisplay = segundos < 10 ? '0' + segundos : segundos;
+
+                document.getElementById('countdown-timer').innerHTML = 
+                    `Faltan: ${hDisplay}h ${mDisplay}m ${sDisplay}s para tus 20`;
+            }
+        }
+
+        const intervalo = setInterval(actualizarRegresiva, 1000);
+        actualizarRegresiva();
+    </script>
+</body>
+</html>
